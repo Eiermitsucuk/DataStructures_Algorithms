@@ -3,6 +3,7 @@ class LinkedList:
         self.head = None
         self.size = 0
 
+    # noinspection PyInterpreter
     def insert(self, el, pos):
         if pos != 0:
             raise IndexError
