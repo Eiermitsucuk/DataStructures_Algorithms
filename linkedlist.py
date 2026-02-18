@@ -1,89 +1,76 @@
 class LinkedList:
     def __init__(self):
-        self.head = None
-        self.size = 0
+        """
+            Create a new LinkedList
+        """
+        pass
 
-    # noinspection PyInterpreter
-    def insert(self, el, pos):
-        if pos != 0:
-            raise IndexError
+    def insert(self, element, pos):
+        """
+            Insert an element into this list
 
-        print({el.value})
+            element: The element to insert
+            pos: The position to insert (0 being the start)
+            return: The modified LinkedList
+            raise: IndexError if pos is outside of the list
+        """
+        pass
 
-        el.next = self.head
-        el.previous = None
-        el.list = self
+    def remove(self, pos):
+        """
+            Remove an element from this list
 
-        if self.head:
-            self.head.previous = el
+            pos: The position of the element to remove
+            returns: The modified LinkedList
+            raise: IndexError if pos is outside of the list
+        """
+        pass
 
-        self.head = el
-        self.size += 1
-        print({self.size})
+    def find(self, value):
+        """
+            Find an element in this list
 
-    def find(self, val):
-        print({val})
-        curr = self.head
-        idx = 0
-        while curr:
-            if curr.value == val:
-                print({val}, {idx})
-                return idx
-            curr = curr.next
-            idx += 1
-        print({val})
-        return -1
+            value: The value of the element to find
+            returns: The position of the first occurrence of such an element or -1 if not found
+        """
+        pass
 
-    def __getitem__(self, i):
-        if i < 0 or i >= self.size:
-            print({i}, {self.size})
-            raise IndexError("Out of bounds")
+    def __getitem__(self, pos):
+        """
+            Return an element at a specific position in the list
 
-        curr = self.head
-        for _ in range(i):
-            curr = curr.next
-        return curr
-
+            pos: The position of the element to return (0 being the first)
+            return: The element 
+            raise: IndexError if pos is outside of the list
+        """
+        pass
 
 class LinkedListElement:
+    # Pointer to next element in LinkedList
+    next = None
+    
+    # Pointer to previous element in LinkedList
+    previous = None
+
     def __init__(self, value):
+        """
+            Create a new LinkedListElement with value "value"
+        """
         self.value = value
-        self.next = None
-        self.previous = None
-        self.list = None
 
     def remove(self):
-        parent = self.list
-        if not parent:
-            return
+        """
+            Remove this item from a LinkedList
+        """
+        pass
 
-        print({self.value})
+    def insert(self, element):
+        """
+            Insert an element after this element
 
-        if self.previous:
-            self.previous.next = self.next
-        else:
-            parent.head = self.next
-
-        if self.next:
-            self.next.previous = self.previous
-
-        parent.size -= 1
-        self.next = self.previous = self.list = None
-        print({parent.size})
-
-    def insert(self, el):
-        print({self.value}, {el.value})
-        el.previous = self
-        el.next = self.next
-
-        if self.next:
-            self.next.previous = el
-
-        self.next = el
-        el.list = self.list
-
-        if self.list:
-            self.list.size += 1
+            element: The element to insert
+        """
+        pass
 
 
 if __name__ == "__main__":
